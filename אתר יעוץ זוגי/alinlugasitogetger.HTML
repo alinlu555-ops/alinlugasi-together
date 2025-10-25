@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לרקוד בשניים – ייעוץ זוגי בקצב שלכם</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fef5f0 0%, #f9ebe5 100%);
+      --accent-rose: #d88b8b;
+      --accent-gold: #daa520;
+      --text-dark: #2c2c2c;
+      --text-light: #666;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --shadow: 0 10px 40px rgba(0,0,0,0.08);
+      --shadow-hover: 0 15px 50px rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    
+    body { 
+      font-family: 'Assistant', sans-serif; 
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark); 
+      line-height:1.7;
+      overflow-x: hidden;
+    }
+    
+    a { text-decoration:none; color:inherit; }
+
+    .container { 
+      max-width: 1200px; 
+      margin:0 auto; 
+      padding:60px 20px; 
+    }
+
+    h1 { 
+      font-size:3.5rem; 
+      margin-bottom:20px; 
+      text-align:center; 
+      background: linear-gradient(135deg, #d88b8b 0%, #c07373 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    
+    h2 { 
+      font-size:2.2rem; 
+      margin-bottom:25px; 
+      color: var(--accent-rose);
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-gold), transparent);
+    }
+    
+    h3 { 
+      margin-bottom:15px; 
+      color: var(--accent-rose);
+      font-size: 1.4rem;
+    }
+    
+    p { margin-bottom:18px; color: var(--text-light); font-size: 1.25rem; }
+    ul { margin-bottom:25px; margin-right:20px; }
+    li { margin-bottom:12px; color: var(--text-light); font-size: 1.2rem; }
+
+    .button {
+      display:inline-block;
+      background: linear-gradient(135deg, #d88b8b 0%, #c07373 100%);
+      color:#fff;
+      padding:16px 40px;
+      border-radius:30px;
+      font-weight:700;
+      font-size: 1.1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(216, 139, 139, 0.3);
+      border: 2px solid transparent;
+    }
+    
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(216, 139, 139, 0.4);
+      border-color: var(--accent-gold);
+    }
+
+    section { 
+      padding:50px 40px; 
+      margin-bottom:40px; 
+      border-radius:20px; 
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    section:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-5px);
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, rgba(216, 139, 139, 0.1), rgba(218, 165, 32, 0.05));
+      border: 2px solid rgba(216, 139, 139, 0.2);
+    }
+
+    .social-icons { 
+      text-align:center; 
+      margin:30px 0; 
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .social-btn { 
+      display:inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .social-btn:hover { 
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 10px 30px rgba(216, 139, 139, 0.3);
+    }
+
+    footer { 
+      text-align:center; 
+      margin-top:60px; 
+      padding: 30px;
+      font-size:1rem;
+      color: var(--text-light);
+      background: var(--card-bg);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    ul.contact-list { 
+      list-style:none; 
+      padding:0; 
+      font-size: 1.2rem;
+    }
+    
+    ul.contact-list li { 
+      margin-bottom:15px; 
+      padding: 15px;
+      background: rgba(216, 139, 139, 0.05);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    ul.contact-list li:hover {
+      background: rgba(216, 139, 139, 0.1);
+      transform: translateX(-5px);
+    }
+    
+    ul.contact-list a {
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+
+    .logo-container {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      animation: fadeInDown 1s ease;
+      z-index: 10;
+    }
+    
+    .logo-container img {
+      max-width: 180px;
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+    }
+
+    .hero-content {
+      width: 100%;
+      position: relative;
+      padding-top: 20px;
+    }
+    
+    .hero-section {
+      position: relative;
+    }
+
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .profile-image {
+      flex: 0 0 300px;
+      text-align: center;
+    }
+
+    .profile-image img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(216, 139, 139, 0.3);
+      transition: all 0.4s ease;
+    }
+
+    .profile-image img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 50px rgba(216, 139, 139, 0.4);
+    }
+
+    .profile-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.8rem; }
+      section { padding: 30px 25px; }
+      .container { padding: 30px 15px; }
+      .profile-section { flex-direction: column; }
+      .profile-image { flex: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header / Hero -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="logo-container">
+        <img id="logoImage" alt="לוגו לרקוד בשניים">
+      </div>
+      <h1>לרקוד בשניים</h1>
+      <p style="text-align:center; font-weight:600; font-size:1.2rem;">ייעוץ זוגי בקצב שלכם</p>
+      <h2 style="text-align:center; margin:20px 0;">זוגיות היא לא מאבק – היא ריקוד</h2>
+      <p style="text-align:center;">
+        לפעמים היא קלילה, לפעמים כבדה –<br>
+        אבל תמיד דורשת הקשבה לקצב של שניכם.<br>
+        כאן תלמדו <strong>לרקוד שוב יחד</strong>, ברכות, בלי שיפוט.<br>
+        בקצב שנכון לכם.
+      </p>
+      <p style="text-align:center;">
+        אני אלין לוגסי, יועצת זוגית, ויצרתי מרחב בטוח לזוגות שמבקשים לעצור רגע, לנשום,<br>
+        ולבדוק – מה עוד אפשר. בלי שיפוט. בלי אשמה. עם הקשבה עמוקה.
+      </p>
+      <p style="text-align:center;">
+        <a href="#contact" class="button">לתיאום שיחת היכרות – לחצו כאן</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section>
+    <h2>עליי</h2>
+    <div class="profile-section">
+      <div class="profile-image">
+        <img id="profileImage" alt="אלין לוגסי">
+      </div>
+      <div class="profile-content">
+        <p>
+          שמי אלין לוגסי, ואני יועצת זוגית מתוך אהבה גדולה לאנשים –<br>
+          ולאומץ שיש בזוגות שבוחרים לטפל בקשר שלהם.
+        </p>
+        <p>
+          אני מביאה איתי גישה רגישה, מכילה ולא שיפוטית,<br>
+          שמבוססת על הקשבה עמוקה, תקשורת מקרבת והבנה של עולם הרגש.<br>
+          אני כאן כדי לעזור לכם למצוא שפה משותפת גם כשלא מסכימים,<br>
+          לגלות קרבה גם כשמרגישים לבד, ולבנות גשר בין לב ללב.
+        </p>
+        <h3>הכשרות</h3>
+        <ul>
+          <li>בוגרת קורס ייעוץ זוגי בגישה אינטגרטיבית</li>
+          <li>ליווי רגשי בגישה מבוססת תקשורת מקרבת</li>
+          <li>ניסיון בליווי זוגות במרחב דיסקרטי ובטוח</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section>
+    <h2>שירותים</h2>
+    <ul>
+      <li><strong>ליווי זוגי מתמשך:</strong> מפגשים קבועים של שיחה, הקשבה ועבודה רגשית זוגית.</li>
+      <li><strong>שיחות ממוקדות:</strong> ליווי סביב נושא ספציפי כמו קושי בתקשורת, משבר אמון, קבלת החלטה משותפת ועוד.</li>
+      <li><strong>שיחות אישיות (אחד על אחד):</strong> מאפשרות זווית חדשה, כלים לתקשורת והפחתת עומס רגשי.</li>
+    </ul>
+  </section>
+
+  <!-- Who -->
+  <section>
+    <h2>למי זה מתאים</h2>
+    <ul>
+      <li>זוגות שמרגישים שיש ביניהם מרחק רגשי</li>
+      <li>זוגות שחווים קונפליקטים חוזרים שלא נפתרים</li>
+      <li>זוגות אחרי משבר</li>
+      <li>זוגות בתחילת הקשר שרוצים לבנות בסיס טוב</li>
+      <li>בני/ות זוג שמרגישים לבד בתוך הזוגיות</li>
+      <li>כאלה שרוצים לחזור להרגיש קרובים</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>שאלות ותשובות</h2>
+    <h3>מה קורה בפגישה הראשונה?</h3>
+    <p>נכיר, נבין יחד מה הביא אתכם לכאן,<br> איפה אתם מרגישים תקועים, ואיך אפשר להתחיל לזוז.<br> הפגישה הראשונה היא מרחב פתוח ולא מחייב.</p>
+
+    <h3>בן/בת הזוג לא רוצה לבוא. מה עושים?</h3>
+    <p>אפשר להתחיל לבד. תהליך אישי יכול להיות משמעותי – גם עבור הזוגיות כולה.</p>
+
+    <h3>כמה זמן נמשך התהליך?</h3>
+    <p>תלוי בצורך. נתאים יחד את הקצב.</p>
+
+    <h3>מה אם נחליט להיפרד?</h3>
+    <p>גם זה חלק מהחיים. אני כאן לא כדי לשמור על הזוגיות בכל מחיר – אלא לעזור לכם לבחור מתוך בהירות והקשבה הדדית.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>יצירת קשר</h2>
+    <p>אני מזמינה אתכם לשיחת היכרות ראשונית – כדי לראות אם זה מתאים.</p>
+
+    <ul class="contact-list">
+      <li>טלפון: <a href="tel:0528288338">052-8288338</a></li>
+      <li>מייל: <a href="mailto:alin.togetherwith@gmail.com">alin.togetherwith@gmail.com</a></li>
+      <li>מיקום: אשקלון (אפשר גם פגישות אונליין)</li>
+    </ul>
+
+    <div class="social-icons">
+      <a href="https://instagram.com/alin_lugasi_" target="_blank" title="עקבו באינסטגרם" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="40" alt="Instagram">
+      </a>
+      <a href="https://wa.me/972528288338?text=שלום%20אלין,%20רציתי%20לתאם%20שיחת%20היכרות" target="_blank" title="שלחו הודעה בווטסאפ" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="40" alt="WhatsApp">
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61582650848151" target="_blank" title="עקבו בפייסבוק" class="social-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" width="40" alt="Facebook">
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  &copy; 2025 לרקוד בשניים – ייעוץ זוגי בקצב שלכם
+</footer>
+
+<script>
+// התמונות עכשיו יטענו ישירות מ-Imgur!
+document.getElementById('logoImage').src = 'https://i.imgur.com/EFOA2by.png';
+document.getElementById('profileImage').src = 'https://i.imgur.com/MOjwUwz.jpg';
+</script>
+
+</body>
+</html>
